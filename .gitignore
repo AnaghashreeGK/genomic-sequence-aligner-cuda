@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.py[cod]
+*.so
+*.pyd
+build/
+.venv/
+venv/
+*.fasta
+*.fastq
+*.vcf
