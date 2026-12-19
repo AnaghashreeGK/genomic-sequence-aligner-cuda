@@ -8,9 +8,11 @@ def format_sam_record(
     ref_slice: str,
     mapq: int = 60,
     flag: int = 0,
+    cigar: str | None = None,
 ) -> str:
     """Formats a local alignment into a standard tab-delimited SAM record."""
-    cigar, _ = compute_cigar_and_identity(seq, ref_slice)
+    if cigar is None:
+        cigar, _ = compute_cigar_and_identity(seq, ref_slice)
     qual = "I" * len(seq)
     fields = [
         qname,

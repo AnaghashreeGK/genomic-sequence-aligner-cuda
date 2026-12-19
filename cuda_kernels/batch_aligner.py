@@ -7,15 +7,16 @@ def run_batch_alignment(reference: str, reads: dict[str, str], ref_name: str = "
     for read_id, seq in reads.items():
         hit = align_read_seed_and_extend(reference, seq)
         if hit is not None:
-            start = hit["window_start"]
-            ref_slice = reference[start : start + len(seq)]
+            ref_pos = hit["ref_pos"]
+            ref_slice = reference[ref_pos : ref_pos + len(seq)]
             record = format_sam_record(
                 qname=read_id,
                 rname=ref_name,
-                pos=hit["ref_pos"] + 1,
+                pos=ref_pos + 1,
                 seq=seq,
                 ref_slice=ref_slice,
                 mapq=int(hit["identity_pct"] * 0.6),
+                cigar=hit["cigar"],
             )
             sam_records.append(record)
     return export_sam_file(sam_records, reference_name=ref_name, ref_length=len(reference))
